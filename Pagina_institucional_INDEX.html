@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEIC · Institución Dinámica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ================================================================
+           ESTILOS PRINCIPALES - BLANCO + AZUL MARINO
+           ================================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .app {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2.5rem 2.5rem 2rem 2rem;
+            box-shadow: 0 20px 60px rgba(26, 35, 53, 0.12);
+            padding: 1.8rem 2rem 2.5rem;
+            border: 1px solid rgba(26, 35, 53, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        /* ===== ENCABEZADO ===== */
+        .header-institucion {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid #e8edf2;
+        }
+
+        .header-institucion h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #1a2335;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-institucion h1 i {
+            color: #1a2335;
+            font-size: 2.4rem;
+            background: #eef2f7;
+            padding: 10px 14px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(26, 35, 53, 0.06);
+        }
+
+        .header-institucion h1 span {
+            color: #2c3e6b;
+            font-weight: 300;
+        }
+
+        .fecha-dinamica {
+            background: #eef2f7;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #2c3e6b;
+            font-size: 0.95rem;
+            border: 1px solid #dce3ec;
+        }
+
+        .fecha-dinamica i {
+            color: #2c3e6b;
+            margin-right: 8px;
+        }
+
+        /* ===== MENÚ DE NAVEGACIÓN ===== */
+        .menu-navegacion {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            background: #f7f9fc;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 2.5rem;
+            border: 1px solid #e8edf2;
+            justify-content: center;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .menu-navegacion::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .menu-navegacion::-webkit-scrollbar-thumb {
+            background: #c0ccda;
+            border-radius: 10px;
+        }
+
+        .menu-navegacion::-webkit-scrollbar-track {
+            background: #eef2f7;
+            border-radius: 10px;
+        }
+
+        .menu-item {
+            background: transparent;
+            border: none;
+            padding: 0.45rem 1rem;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #4a5a72;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        .menu-item i {
+            font-size: 0.95rem;
+            color: #5a6f8a;
+            transition: all 0.25s ease;
+        }
+
+        .menu-item:hover {
+            background: #e4eaf2;
+            color: #1a2335;
+            transform: translateY(-1px);
+        }
+
+        .menu-item:hover i {
+            color: #1a2335;
+        }
+
+        .menu-item.activo {
+            background: #1a2335;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(26, 35, 53, 0.15);
+        }
+
+        .menu-item.activo i {
+            color: #ffffff !important;
+        }
+
+        /* Colores suaves por sección (solo íconos) */
+        .menu-item[data-seccion="historia"] i { color: #4a6fa5; }
+        .menu-item[data-seccion="noticias"] i { color: #4a7a9c; }
+        .menu-item[data-seccion="bloques"] i { color: #4a8a7a; }
+        .menu-item[data-seccion="galeria"] i { color: #7a6a9a; }
+        .menu-item[data-seccion="contacto"] i { color: #5a7a8a; }
+        .menu-item[data-seccion="editorial"] i { color: #6a5a8a; }
+        .menu-item[data-seccion="entrevistas"] i { color: #4a7a8a; }
+        .menu-item[data-seccion="articulos"] i { color: #5a8a7a; }
+        .menu-item[data-seccion="proyectos"] i { color: #6a8a5a; }
+        .menu-item[data-seccion="culturales"] i { color: #8a7a5a; }
+        .menu-item[data-seccion="ciudadania"] i { color: #5a7a9a; }
+        .menu-item[data-seccion="creditos"] i { color: #7a7a8a; }
+
+        .menu-item.activo i {
+            color: #ffffff !important;
+        }
+
+        /* ===== VENTANA DE CONTENIDO ===== */
+        .ventana-contenido {
+            background: #fafcfe;
+            border-radius: 2rem;
+            padding: 2.2rem 2.8rem;
+            box-shadow: inset 0 1px 4px rgba(26, 35, 53, 0.04), 0 4px 20px rgba(26, 35, 53, 0.04);
+            border: 1px solid #e8edf2;
+            min-height: 380px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== CONTENIDO INYECTADO ===== */
+        .contenido-seccion {
+            animation: aparecer 0.35s ease;
+        }
+
+        @keyframes aparecer {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .contenido-seccion h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1a2335;
+            border-left: 5px solid #2c3e6b;
+            padding-left: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .contenido-seccion p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #2d3a4f;
+            margin-bottom: 1.2rem;
+        }
+
+        .contenido-seccion ul {
+            margin-left: 2rem;
+            list-style-type: '• ';
+            font-size: 1.05rem;
+            line-height: 2.2;
+            color: #2d3a4f;
+        }
+
+        .contenido-seccion ul li strong {
+            color: #1a2335;
+        }
+
+        /* ===== GRID DE IMÁGENES Y VIDEOS ===== */
+        .grid-imagenes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.8rem 0;
+            justify-content: center;
+        }
+
+        .grid-imagenes img,
+        .grid-imagenes video {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 20px;
+            box-shadow: 0 6px 24px rgba(26, 35, 53, 0.08);
+            border: 1px solid #e8edf2;
+            transition: all 0.3s ease;
+            background: #f7f9fc;
+            object-fit: cover;
+        }
+
+        .grid-imagenes img:hover,
+        .grid-imagenes video:hover {
+            transform: scale(1.02) translateY(-3px);
+            box-shadow: 0 12px 32px rgba(26, 35, 53, 0.12);
+            border-color: #b0c4d8;
+        }
+
+        .video-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 1.8rem 0;
+        }
+
+        .video-wrapper video {
+            max-width: 100%;
+            width: 560px;
+            border-radius: 24px;
+            border: 1px solid #e8edf2;
+            box-shadow: 0 6px 24px rgba(26, 35, 53, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .video-wrapper video:hover {
+            box-shadow: 0 12px 32px rgba(26, 35, 53, 0.1);
+            border-color: #b0c4d8;
+        }
+
+        /* ===== BADGE / ETIQUETAS ===== */
+        .badge-color {
+            display: inline-block;
+            background: #e8edf2;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            color: #1a2335;
+            font-weight: 500;
+            margin-top: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ENLACES Y DESTACADOS ===== */
+        .contenido-seccion strong {
+            color: #1a2335;
+            font-weight: 600;
+        }
+
+        .contenido-seccion a {
+            color: #2c3e6b;
+            text-decoration: none;
+            border-bottom: 1px solid #d0dae6;
+            transition: all 0.2s ease;
+        }
+
+        .contenido-seccion a:hover {
+            color: #1a2335;
+            border-bottom-color: #1a2335;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            body { padding: 0.8rem; }
+            .app { padding: 1rem; border-radius: 1.8rem; }
+            .menu-navegacion { 
+                border-radius: 30px; 
+                gap: 0.25rem; 
+                padding: 0.5rem 0.6rem;
+                max-height: 140px;
+            }
+            .menu-item { 
+                font-size: 0.78rem; 
+                padding: 0.35rem 0.7rem;
+                white-space: nowrap;
+            }
+            .ventana-contenido { 
+                padding: 1.2rem; 
+                border-radius: 1.5rem;
+            }
+            .header-institucion h1 { 
+                font-size: 1.8rem; 
+            }
+            .header-institucion h1 i { 
+                font-size: 1.6rem; 
+                padding: 6px 10px;
+            }
+            .grid-imagenes img,
+            .grid-imagenes video { 
+                max-width: 100%; 
+            }
+            .video-wrapper video { 
+                width: 100%; 
+            }
+            .contenido-seccion h2 {
+                font-size: 1.5rem;
+                border-left-width: 4px;
+                padding-left: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-item { 
+                font-size: 0.7rem; 
+                padding: 0.25rem 0.5rem;
+                gap: 3px;
+            }
+            .menu-item i { font-size: 0.75rem; }
+            .fecha-dinamica { font-size: 0.7rem; padding: 0.3rem 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ===== ENCABEZADO ===== -->
+         <!-- ===== ENCABEZADO CON LOGO A LA IZQUIERDA ===== -->
+<header class="header-institucion" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 2.2rem; padding-bottom: 1.2rem; border-bottom: 2px solid #e8edf2;">
+    <div style="display: flex; align-items: center; gap: 1.2rem;">
+        <!-- 🟢 LOGO DE LA INSTITUCIÓN -->
+        <img src="https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/715360527_1686377249594435_8272972685473042727_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s1254x1254&_nc_cat=106&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=u_KCxIefqgsQ7kNvwEOeXPL&_nc_oc=Adq12shT1gWvCRZyNN58y_mPHsA5_X7yinE2N138M75eEc4X2ETY5VUSVdhG1WlFb9E&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=DFkIU8y3IhR4PAGNjJWVLQ&_nc_ss=7b289&oh=00_AQCS6jl4sZfdlcIb3I05tHXU0Wjs7ou0LTzZoc9V1OGNgA&oe=6A6C8B54" 
+             alt="Logo DEIC" 
+             style="width: 75px; height: 75px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 16px rgba(26,35,53,0.12); border: 3px solid #ffffff; background: #f7f9fc; transition: transform 0.3s ease;"
+             onmouseover="this.style.transform='scale(1.05)'" 
+             onmouseout="this.style.transform='scale(1)'">
+        
+        <div>
+            <h1 style="font-size: 2.2rem; font-weight: 700; color: #1a2335; letter-spacing: -0.5px; margin:0; line-height:1.2;">
+                <i class="fas fa-university" style="color: #2c3e6b; font-size: 1.8rem; background: #eef2f7; padding: 8px 12px; border-radius: 12px; margin-right: 8px;"></i>
+                DEIC
+            </h1>
+            <!-- 🔵 NOMBRE DE LA INSTITUCIÓN - MÁS GRANDE -->
+            <p style="font-size: 1.7rem; color: #2c3e6b; margin:4px 0 0 0; font-weight:600; letter-spacing:0.3px; line-height:2.1;">
+                UNIDAD EDUCATIVA FISCOMISIONAL "PADRE JORGE ABIATAR QUEVEDO FIGUEROA"
+            </p>
+        </div>
+    </div>
+    
+    <span class="fecha-dinamica" style="background: #eef2f7; padding: 0.6rem 1.6rem; border-radius: 40px; font-weight: 500; color: #2c3e6b; font-size: 0.95rem; border: 1px solid #dce3ec;">
+        <i class="far fa-calendar-alt" style="color: #2c3e6b; margin-right: 8px;"></i> 
+        <span id="fechaTexto">cargando...</span>
+    </span>
+</header>
+
+           
+
+    <!-- ===== MENÚ PRINCIPAL ===== -->
+    <nav class="menu-navegacion" id="menuPrincipal">
+        <button class="menu-item activo" data-seccion="historia">
+            <i class="fas fa-book-open"></i> Historia
+        </button>
+        <button class="menu-item" data-seccion="noticias">
+            <i class="fas fa-newspaper"></i> Noticias
+        </button>
+        <button class="menu-item" data-seccion="bloques">
+            <i class="fas fa-cubes"></i> Bloques
+        </button>
+        <button class="menu-item" data-seccion="galeria">
+            <i class="fas fa-images"></i> Galería
+        </button>
+        <button class="menu-item" data-seccion="contacto">
+            <i class="fas fa-address-card"></i> Contacto
+        </button>
+        <button class="menu-item" data-seccion="editorial">
+            <i class="fas fa-pen-fancy"></i> Editorial
+        </button>
+        <button class="menu-item" data-seccion="entrevistas">
+            <i class="fas fa-microphone"></i> Entrevistas
+        </button>
+        <button class="menu-item" data-seccion="articulos">
+            <i class="fas fa-laptop-code"></i> Artículos tecnológicos
+        </button>
+        <button class="menu-item" data-seccion="proyectos">
+            <i class="fas fa-rocket"></i> Proyectos destacados
+        </button>
+        <button class="menu-item" data-seccion="culturales">
+            <i class="fas fa-palette"></i> Actividades culturales y deportivas
+        </button>
+        <button class="menu-item" data-seccion="ciudadania">
+            <i class="fas fa-shield-alt"></i> Ciudadanía digital
+        </button>
+        <button class="menu-item" data-seccion="creditos">
+            <i class="fas fa-users"></i> Créditos
+        </button>
+    </nav>
+
+    <!-- ===== CONTENEDOR DINÁMICO ===== -->
+    <section class="ventana-contenido" id="contenedorDinamico">
+        <div id="contenidoRender" class="contenido-seccion">
+            <!-- El contenido se inyecta desde el script -->
+        </div>
+    </section>
+
+</div>
+
+<script>
+    (function() {
+        'use strict';
+
+        // ============================================================
+        // 1. FECHA DINÁMICA
+        // ============================================================
+        function actualizarFecha() {
+            const ahora = new Date();
+            const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const fechaFormateada = ahora.toLocaleDateString('es-ES', opciones);
+            const fechaTexto = document.getElementById('fechaTexto');
+            if (fechaTexto) {
+                fechaTexto.textContent = fechaFormateada;
+            }
+        }
+        actualizarFecha();
+        setInterval(actualizarFecha, 60000);
+
+        // ============================================================
+        // 2. DATA DE SECCIONES (CONTENIDO ACTUALIZADO)
+        // ============================================================
+        const secciones = {
+            // ----- HISTORIA -----
+            historia: {
+                titulo: '📖 Nuestra Historia',
+                contenido: `
+                    <p><strong>Esta noble Institución tiene su origen un 04 de abril del 1964 gracias a las acertadas gestiones del Reverendo Padre Jorge Abiatar Quevedo </strong>, El Colegio Balbina Moreno tiene su origen en dos principios:
+    El compromiso de la comunidad religiosa de hacer realidad su  fin específico de Educar integralmente a la niñez y juventud.
+    El deseo de los padres de familia y pueblo en general que desde un Comité Pro-creación del Colegio, hicieron todas las gestiones para la creación del mismo.
+    El  4 de Mayo del mismo año,  la Comunidad de  Dominicas abren las puertas para acoger a 54 niños y 48 niñas y así crear las  escuelas fiscomisionales “Balbina Moreno” siendo  Directora  Hna. Rosario Crespo y “Juan Manuel  Ojeda Luna” con su Directora Hna. Ana María Iturbe en homenaje a los filántropos que donaron sus casas de habitación para que funcione  estos centros educativos religiosos.
+                    <p>La preocupación de un grupo de damas  gonzanameñas lideradas por la Sra. Zoila Mendieta de Bravo, Rvdo.  Padre Jorge Quevedo Figueroa Vicario del cantón y  Hno. Santiago Fernández García orientador de la obra, luego de incansables  gestiones al Ministerio de Educación, hizo posible que el 26 de abril de 1986, se creara el Colegio  Particular para señoritas “Balbina Moreno” . Posteriormente  el Bachillerato con la Especialidad de Químico- Biológicas.<p> 
+                    <p> En el año 1989; Basados en la demanda de los padres de Familia ;consiguiendo una nueva especialidad en el Bachillerato  en Aplicaciones Informáticas Computarizadas,  Cabe anotar que  en 1993 se crea el Jardín de Infantes en la escuela Fiscomisional “Balbina  Moreno” y  según Acuerdo 95 – 12 con fecha 19 de Septiembre del año  2012  el Jardín de Infantes en la   Escuela Fiscomisional  “Juan M. Ojeda  L”,   dando  inicio en el Año  Lectivo 2013- 2014 mediante gestiones realizadas por la Hna. Diolinda Sánchez, directora de la escuela .<p>
+                    <div class="grid-imagenes">
+                       
+                    <img src="Imagenes/Captura%20de%20pantalla%202026-07-23%20224142.png" alt="Captura de pantalla" loading="lazy">
+                    </div>
+                    <p style="font-style:italic; margin-top:0.5rem; color:#4a5a72;">el primer plantel de los colegios UNIDAD EDUCATIVA BALBINA MORENO Y JUAN MANUEL OJEDA LUNA </p>
+                    <p> Para cristalizar el pedido de la Comunidad y dando cumplimiento a la Reforma Curricular desde el año 2013 funciona en esta Institución Inicial  Uno e Inicial Dos gracias a las gestiones realizadas por la Hna. Maritza Salazar R. Directora de la escuela “Balbina Moreno”. Y con la finalidad de ofertar una educación integral y gratuita y tomando en cuenta la situación económica de los padres de familia, se realizan los trámites para conseguir la FISCOMISIONALIZACIÓN   del colegio, logrando el sueño esperado se hace realidad el 29 de Julio del 2014 con el Acuerdo Nº MINEDUC-ME- 2014- 00035- A, dado por el  Econ. Freddy Peñafiel Larrea  Ministro de Educación,  Subrogante.<p>
+
+                <p> Dando paso a las reformas educativas emitidas desde el Ministerio de Educación y Cultura, estos tres Centros educativos se  fusionaron legalmente según  Resolución Nº 398- 15 a los 21 días del mes de Julio del 2015, funcionando con un solo código AMIE 11H00937 con el nombre de Unidad Educativa Fiscomisional “Balbina Moreno” emitido por la Coordinadora de Educación Zonal Nº 7 Ing. Carmen Susana Guarnizo  Cumbicus.
+  En conceso con la Comunidad Educativa se socializó el cambio de denominación por UNIDAD EDUCATIVA FISCOMISIONAL “PADRE JORGE ABIATAR QUEVEDO FIGUEROA”, en homenaje al mentalizador de sembrar buenos frutos en la tierra que lo vio nacer que luchó incansablemente por la niñez y juventud ya que con rectitud, ejemplo y dedicación cultivó en su pueblo el profundo  amor a  Dios y a sus semejantes.<p> 
+
+                    
+                   
+                `
+            },
+
+            // ----- NOTICIAS -----
+            noticias: {
+                titulo: '📰 Últimas Noticias',
+                contenido: `
+                         <p><span class="badge-color"> ¡Atención!</span> <strong>Fiestas Institucionales 2026</strong> están cada vez más cerca.</p>
+        <p>Te invitamos a ser parte de esta gran celebración. Revisa nuestra programación y acompáñanos a vivir momentos de alegría y fraternidad junto a toda la comunidad educativa.</p>
+        
+        <div class="grid-imagenes">
+            <img src="https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/741828084_2008868129998594_8241183213676618348_n.jpg?stp=dst-jpg_tt6&cstp=mx1376x768&ctp=s1376x768&_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_ohc=G-JvRstLHmoQ7kNvwHMhgWR&_nc_oc=AdpXHCZoxXvfzLjfCa-uG8AoW90TGx5uGVGOJ0kTSI1S9Acg-F17vcZqXjFLNHgm-NE&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=nO0AMht8kWb04GVpdC69Zg&_nc_ss=7b289&oh=00_AQD11Ud8-x6rjHrQa3wzrVud593aQOsYAapWxvOUGEyM7w&oe=6A6C7561">
+            <img src="https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/739855049_2008868136665260_8055068430799785642_n.jpg?stp=dst-jpg_tt6&cstp=mx1222x864&ctp=s1222x864&_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_ohc=t03dK-kZfoIQ7kNvwENspQa&_nc_oc=Adrge9h9VZVrWwy6tAvji14G9z6yappDRx9Op9IGFRaF1oPtZDE-YZSQHaDUe6lI6nU&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=o7uAHYcf7if98w3SSh-vuA&_nc_ss=7b289&oh=00_AQB_8AUHsTbQdeVYE4VlNHG2YifE5fQB8oEloJothxAKzg&oe=6A6C7B30">
+        </div>
+        
+        <p><strong> Próximo evento:</strong> "Noche Deportiva 2026" - Jueves 23 de julio.</p>
+        <p><strong> Lugar:</strong> Cancha del Bloque "Santo Domingo de Guzmán"</p>
+        <p><strong> Hora:</strong> 7:00 pm</p>
+        
+        <div style="margin:1.5rem 0; text-align:center;">
+            <img src="https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/753035095_2019327992285941_4744932677794350278_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x1536&ctp=p526x296&_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_ohc=C9FluMtO5vgQ7kNvwFbpWpQ&_nc_oc=Adppcnqs193GiralrENR4hNPkU0ZHEGpn71xDCq1ra8kZMbq02O_7CzR6NKkuYExujg&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=FBiciSiVKN_Bsd_AASAPLw&_nc_ss=7b289&oh=00_AQCvYpLwP1RdqirtqVdOP1zt37YJgkNi3Fs4xFLuu9wjDA&oe=6A6C9749">
+        </div>
+        
+        <p><span class="badge-color">🔹 ¡Los esperamos a todos!</span></p>
+                <!-- 🟢 REDES SOCIALES -->
+        <div style="background: #f7f9fc; border-radius: 20px; padding: 1.5rem 2rem; margin: 1.5rem 0; border: 1px solid #e8edf2; text-align: center;">
+            <p style="font-size:1.2rem; font-weight:600; color:#1a2335; margin-bottom:1rem;">📱 Síguenos en nuestras redes sociales</p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <!-- FACEBOOK -->
+                <a href="https://www.facebook.com/unidadpadrejorgeabiatarquevedo/?locale=es_LA" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; background: #1877f2; color: white; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(24,119,242,0.3);" 
+                   onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 24px rgba(24,119,242,0.5)';" 
+                   onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 14px rgba(24,119,242,0.3)';">
+                    <i class="fab fa-facebook-f" style="font-size:1.5rem;"></i> Facebook
+                </a>
+                <!-- INSTAGRAM -->
+                <a href="https://www.instagram.com/uef_padre_jorge_abiatar/" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(225,48,108,0.3);" 
+                   onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 24px rgba(225,48,108,0.5)';" 
+                   onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 14px rgba(225,48,108,0.3)';">
+                    <i class="fab fa-instagram" style="font-size:1.5rem;"></i> Instagram
+                </a>
+            </div>
+            <p style="margin-top:1rem; color:#4a5a72; font-size:0.9rem;">🔹 Haz clic en los botones para visitar nuestras redes</p>
+        </div>
+    `
+},
+
+            // ----- BLOQUES -----
+            bloques: {
+                titulo: '🧱 Bloques Académicos',
+                contenido: `
+                    <p>Nuestra estructura Fiscomisional se organiza en <strong>3 bloques</strong> que integran el aprendizaje práctico y teórico:</p>
+                         <p> Cada uno diseñado para atender las necesidades específicas de los estudiantes en las diferentes etapas de su formación.</p>
+        
+            <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">📚 Bloque "Juan Manuel Ojeda Luna"</h3>
+            <p><strong>Educación Inicial y Primeros Años</strong></p>
+            <p>Este bloque está dedicado a nuestros estudiantes más pequeños, donde sentamos las bases de su desarrollo integral:</p>
+            <ul>
+            <li><strong>Niveles:</strong> Inicial 1, Inicial 2 y 4to de EGB.</li>
+            <li><strong>Enfoque pedagógico:</strong> Aprendizaje a través del juego, la exploración y la creatividad.</li>
+            <li><strong>Objetivo:</strong> Desarrollar habilidades socioemocionales, cognitivas y motrices.</li>
+            <li><strong>Espacios:</strong> Aulas adaptadas, zonas de juego y áreas de expresión artística.</li>
+        </ul>
+        <p><span class="badge-color">🔹 Formamos niños que aman aprender</span></p>
+
+                       
+
+                        <div class="grid-imagenes"  width="560" height="315" >
+                    <img src="Imagenes/WhatsApp%20Image%202026-07-24%20at%205.40.57%20AM.jpeg" alt="WhatsApp Image 3" loading="lazy">
+                         </div> 
+                   
+                       <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">📚 Bloque "Balbina Moreno"</h3>
+        <p><strong>Educación Básica Media</strong></p>
+        <p>Este bloque acompaña a los estudiantes en su transición hacia la autonomía y el pensamiento crítico:</p>
+        <ul>
+            <li><strong>Niveles:</strong> 5to, 6to y 7mo de EGB.</li>
+            <li><strong>Enfoque pedagógico:</strong> Desarrollo del pensamiento lógico, creatividad y trabajo colaborativo.</li>
+            <li><strong>Objetivo:</strong> Formar estudiantes autónomos, curiosos y responsables con su aprendizaje.</li>
+            <li><strong>Espacios:</strong> Aulas equipadas con proyectores, biblioteca, laboratorio de ciencias y áreas deportivas.</li>
+        </ul>
+        <p><span class="badge-color">🔹 Pensadores autónomos y ciudadanos activos</span></p>
+
+                    
+                        <div class="grid-imagenes"  width="560" height="315" >
+                        <img src="Imagenes/WhatsApp%20Image%202026-07-21%20at%209.04.08%20AM.jpeg" alt="WhatsApp Image" loading="lazy">
+                          </div>
+
+                           <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">📚 Bloque "Santo Domingo de Guzmán"</h3>
+        <p><strong>Educación Básica Superior y Bachillerato</strong></p>
+        <p>Este bloque prepara a los jóvenes para los desafíos del mundo actual y futuro:</p>
+        <ul>
+            <li><strong>Niveles:</strong> 8vo, 9no, 10mo de EGB y Bachillerato (1ro, 2do, 3ro).</li>
+            <li><strong>Especialidades:</strong> Técnico en Informática y Ciencias.</li>
+            <li><strong>Enfoque pedagógico:</strong> Formación integral, pensamiento crítico e innovación.</li>
+            <li><strong>Objetivo:</strong> Preparar jóvenes con habilidades para la vida y el mundo laboral.</li>
+            <li><strong>Espacios:</strong> Laboratorios de informática, ciencias, talleres y canchas deportivas.</li>
+        </ul>
+        <p><span class="badge-color">🔹 Jóvenes que transforman su entorno</span></p>
+
+                        <div class="grid-imagenes">
+                        <img src="Imagenes/WhatsApp%20Image%202026-07-21%20at%209.04.07%20AM.jpeg" alt="WhatsApp Image 2" loading="lazy>
+                    </div>
+
+                  
+                
+                                <div class="video-wrapper">
+                         <video controls muted preload="metadata" width="560" height="315">
+                            <source src="Videos/WhatsApp%20Video%202026-07-21%20at%209.32.45%20PM.mp4" type="video/mp4">
+                                  <!-- 👇 Añade un formato alternativo por si acaso -->
+                        <source src="Videos/WhatsApp%20Video%202026-07-21%20at%209.32.45%20PM.webm" type="video/webm">
+         Tu navegador no soporta video.
+             </video>
+                </div>
+
+                  <p style="font-style:italic; margin-top:0.5rem; color:#4a5a72;">"Cada bloque es un espacio de aprendizaje, crecimiento y transformación."</p>
+                    </div>
+                `
+            },
+
+            // ----- GALERÍA -----
+            galeria: {
+                titulo: '🖼️ Galería Visual',
+                contenido: `
+                    <p>Un recorrido por nuestra institución a través de imágenes y videos capturados por nuestros estudiantes.</p>
+                    <div class="grid-imagenes">
+                        <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/715750367_1686373166261510_4971411980240177135_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=105&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=5UceAU68-hMQ7kNvwFRQ90m&_nc_oc=Adpbg3LZj847O1S1UktXl910hhHLmd0S8oK52u3g6txE3iXmTLQYYdagTZ_xg1xoUSY&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=-JrOWHbADKF0e_5Ch5nHmg&_nc_ss=7b289&oh=00_AQCPFlhvK-6fHNC3yrpwGZg8CmkTAGvNLfebRCBp3qeJjA&oe=6A691862>
+                        <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/715360527_1686377249594435_8272972685473042727_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s1254x1254&_nc_cat=106&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=R2-xbF1Afb0Q7kNvwHsJbS2&_nc_oc=AdruhQA6f1thi_TdP8aE_L5r3Cloc-zVtABq1GEaIbfO05GYZ7oKRBrLqQKVMS4Htoc&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=cq_ThVmADe50HN-Tyx-3EQ&_nc_ss=7b289&oh=00_AQBjx2xNYiT-stIDYbxFaQse9M8Ed45S-GryqgfbkqRGcg&oe=6A690754>
+                        <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/741510115_2010217889863618_5023901360589854630_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=6qZNjE5Qz-0Q7kNvwHSimox&_nc_oc=AdrDOF7S3Ty377k_5QKH6eZdYhdB3KDz_jJkifufP84-Otqvih0TpDHr5m9IUKrlf1U&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=nk2G7rMjnmrbukhH3K_7Sw&_nc_ss=7b289&oh=00_AQAXcGW_dOHi2WyfnCyHIDLWT3kb21sEN269FMgvPKUbHw&oe=6A690266>
+                        <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/724103563_1986142988937775_8254221012007640093_n.jpg?stp=dst-jpg_tt6&cstp=mx1600x1600&ctp=p526x296&_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Mqo-J0Jueh4Q7kNvwF6ekhq&_nc_oc=AdodQHDMgx1e8dgw7K212gH3vVNx2xQdWxhCJnszNLShnVSCK246c-MI8uUfZ4HFYz4&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=G0z5gpBTsotVsdu9_7CgNA&_nc_ss=7b289&oh=00_AQBufTCIXEM-44BV1qkh5fcgOiWqdSNyqd44Rh_MEL_CGQ&oe=6A691BF4>
+                        <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/725560370_1698635868368573_5758476814159553860_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x1536&ctp=s1024x1536&_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UUL59kvU3kYQ7kNvwFOOkS2&_nc_oc=AdpTfFFAgrxl7tgq4L73HS14CtVKaj9x4jwjFHIpaDUh1jrB0GRbtl8nyRYQuHtnQmk&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=_WRm-0I-IfhFQFIAJngY6A&_nc_ss=7b289&oh=00_AQC7zntA8nQV493wKY8T-4gtXJ0UjdX4ryg40KB7K-5bGg&oe=6A692AA3>
+                        <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/482220563_1620958722122872_2672307087546483837_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_ohc=-jpt0_Ye9IIQ7kNvwE4ve0n&_nc_oc=AdpcjpMMd-tQ-BOtIHNpcQ2Pw-hPmlEhlttG5khHPdIqegUR7xB6aP1ajDV0CZhrp44&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=oMBIQStO0hSK5_b1kQALEw&_nc_ss=7b289&oh=00_AQDY7P5KQHn6wE-LOPr1QO8jtEjRQXTFeAdlKqSjU3lzYg&oe=6A691E82>
+                        <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/482322076_1620414735510604_6421372153771513462_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Y_MQbjJQRogQ7kNvwFLwjeL&_nc_oc=AdrR8MU4NonsvFaOBgMnDPGWRS8EN60YW697GOc9f3jAPpOzBWJLk-s5J3Il0EMFIGk&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=PijW_IhAFSE-cvz4Zp7Dpg&_nc_ss=7b289&oh=00_AQAD4vnfPfy28ejCv5eVRxppMowqmK-W4dUoLeR_RZcA-A&oe=6A691192>
+                        <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/482093999_1618820659003345_4432637568185063264_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1440&ctp=s1080x1440&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=3pOZZJCuc8EQ7kNvwEt4gqm&_nc_oc=Adr9GvlpQkIdtwqJXOe7IOH1B8ajdtiTsYLgK_NMzWrkOVJEdmqL5MthFhiOSodiwXY&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=LtiAifrRdsG2q6pet1iH5Q&_nc_ss=7b289&oh=00_AQDtNbAjNgsi6oV3nE2a2ryXs34yQsvYCbmWZq69GSIDKQ&oe=6A692FF7>
+                         <img src=https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/735430050_1709564863942340_9033875310139653112_n.jpg?stp=dst-jpg_tt6&cstp=mx2000x1600&ctp=s640x640&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=FrqN9fDVBxUQ7kNvwEb78V9&_nc_oc=Adq078gwR76viQTzpqFgFgLqA9nFTZ2B1vJGOve1XXnkw8Xq0dAUJF9NkiiPxGhvnpM&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=T7Q_X6fvJvmn9aEYeMZnPg&_nc_ss=7b289&oh=00_AQA_eRb_TUY_Dmz09jJ26alcd9nu8ciutZkdtPb1cfix0Q&oe=6A691E23>
+                        <img src="Imagenes/WhatsApp%20Image%202026-07-24%20at%206.20.07%20AM.jpeg" alt="WhatsApp Image 4">
+                    </div>
+
+                  <div class="video-wrapper">
+    <video controls muted preload="metadata" width="560" height="315">
+        <source src="Videos/Grabaci%C3%B3n%20de%20pantalla%202026-07-24%20061414.mp4" type="video/mp4">
+        <!-- 👇 Añade un formato alternativo -->
+        <source src="Videos/Grabaci%C3%B3n%20de%20pantalla%202026-07-24%20061414.webm" type="video/webm">
+                     </video>
+</div>
+                   
+                    <p><em>¡Comparte tus fotos usando #DEIC!</em></p>
+                     <p style="font-style:italic; color:#4a5a72;">"Cada imagen cuenta una historia de aprendizaje y crecimiento."</p>
+                `
+            },
+
+            // ----- CONTACTO -----
+            contacto: {
+                titulo: '📬 Contacto',
+                contenido: `
+                    <p><i class="fas fa-map-pin" style="color:#2c3e6b;"></i> <strong>Dirección:</strong> 24 DE MAYO Y BOLIVAR Gonzanamá, Ecuador</p>
+                    <p><i class="fas fa-phone-alt" style="color:#2c3e6b;"></i> <strong>Teléfono:</strong> 0960018230 - 072 664 117</p>
+                    <p><i class="fas fa-envelope" style="color:#2c3e6b;"></i> <strong>Email:</strong> 11h00937uef.pjorgeabiatar@gmail.com</p>
+                    <p><i class="fas fa-clock" style="color:#2c3e6b;"></i> <strong>Horario:</strong> Lunes a Viernes 7:00 am – 4:00 pm</p>
+                    <div class="grid-imagenes">
+                    <!-- 🟢 REDES SOCIALES -->
+        <div style="background: #f7f9fc; border-radius: 20px; padding: 1.5rem 2rem; margin: 1.5rem 0; border: 1px solid #e8edf2; text-align: center;">
+            <p style="font-size:1.2rem; font-weight:600; color:#1a2335; margin-bottom:1rem;">📱 Síguenos en nuestras redes sociales</p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <!-- FACEBOOK -->
+                <a href="https://www.facebook.com/unidadpadrejorgeabiatarquevedo/?locale=es_LA" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; background: #1877f2; color: white; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(24,119,242,0.3);" 
+                   onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 24px rgba(24,119,242,0.5)';" 
+                   onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 14px rgba(24,119,242,0.3)';">
+                    <i class="fab fa-facebook-f" style="font-size:1.5rem;"></i> Facebook
+                </a>
+                <!-- INSTAGRAM -->
+                <a href="https://www.instagram.com/uef_padre_jorge_abiatar/" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(225,48,108,0.3);" 
+                   onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 24px rgba(225,48,108,0.5)';" 
+                   onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 14px rgba(225,48,108,0.3)';">
+                    <i class="fab fa-instagram" style="font-size:1.5rem;"></i> Instagram
+                </a>
+            </div>
+            <p style="margin-top:1rem; color:#4a5a72; font-size:0.9rem;">🔹 Haz clic en los botones para visitar nuestras redes</p>
+        </div>
+                   
+                `
+            },
+
+            // ----- EDITORIAL -----
+            editorial: {
+                titulo: '✍️ Editorial · DEIC',
+                contenido: `
+                    <p><strong>Bienvenidos a nuestra editorial</strong>, </p>
+                    <p><strong>Misión:</strong> “Somos una Institución Fiscomisional Católica Dominicana, que educa en valores y ciencia aplicando un modelo constructivista-humanista, moldeado en justicia, solidaridad e innovación, dedicada al desarrollo integral de la niñez y juventud, bajo el lema “Formamos para la vida con Libertad”. </p>
+                    <p><strong>Visión:</strong>“Ser una institución educativa líder a nivel provincial, aplicando corrientes pedagógicas innovadoras que garanticen una sólida formación en ciencia y valores, comprometidos con el ambiente y desarrollo sostenible”.</p>
+                    <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">🇩🇴 Valores Dominicanos</h3>
+    <ul>
+    <li><strong>Solidaridad:</strong> El pueblo dominicano se caracteriza por su espíritu de ayuda mutua y apoyo comunitario.</li>
+    <li><strong>Respeto:</strong> Valoramos la dignidad de todas las personas, independientemente de su origen o condición.</li>
+    <li><strong>Honestidad:</strong> Actuamos con transparencia y verdad en todas nuestras acciones.</li>
+    <li><strong>Responsabilidad:</strong> Cumplimos con nuestros deberes y obligaciones con compromiso y dedicación.</li>
+    <li><strong>Patriotismo:</strong> Amamos y defendemos nuestra tierra, nuestra cultura y nuestra identidad.</li>
+
+    </ul>
+                    <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;"> Valores Culturales Dominicanos</h3>
+<ul>
+    <li><strong>Alegría:</strong> El pueblo dominicano es conocido por su optimismo, su ritmo y su capacidad de disfrutar la vida.</li>
+    <li><strong>Hospitalidad:</strong> Recibimos a todos con los brazos abiertos, compartiendo nuestra comida y nuestra cultura.</li>
+    <li><strong>Familia:</strong> La familia es el pilar fundamental de nuestra sociedad, donde se transmiten los valores y tradiciones.</li>
+    <li><strong>Creatividad:</strong> Somos un pueblo innovador, que encuentra soluciones originales a los desafíos.</li>
+    <li><strong>Perseverancia:</strong> A pesar de las dificultades, los dominicanos nunca nos rendimos y siempre buscamos salir adelante.</li>
+</ul>
+                    <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;"> Valores Ciudadanos</h3>
+<ul>
+    <li><strong>Participación democrática:</strong> Ejercemos nuestros derechos y deberes como ciudadanos responsables.</li>
+    <li><strong>Respeto a las leyes:</strong> Cumplimos con las normas y contribuimos al orden social.</li>
+    <li><strong>Cuidado del medio ambiente:</strong> Protegemos nuestra naturaleza y nuestro entorno.</li>
+    <li><strong>Servicio a la comunidad:</strong> Participamos activamente en el desarrollo de nuestras comunidades.</li>
+    <li><strong>Transparencia:</strong> Exigimos y practicamos la honestidad en la gestión pública y privada.</li>
+</ul>
+                 
+                       
+                    </div>
+                    <p><strong>Próximas publicaciones:</strong> "Educación en la era digital" y "Ciudadanía y participación social".</p>
+                   
+                    <p style="font-style:italic; color:#4a5a72;">"La palabra escrita es el eco del pensamiento."</p>
+                `
+            },
+
+            // ----- ENTREVISTAS -----
+            entrevistas: {
+                titulo: '🎙️ Entrevistas · DEIC',
+                contenido: `
+                    <p><strong>Conversaciones que inspiran.</strong> En nuestras entrevistas damos voz a líderes, pensadores y agentes de cambio.</p>
+                   <p><strong> a través de su experiencia</strong> ¿como es el ambiente laboral entre docentes y autoridades ?<p>
+                    <p><strong>según la opinion del inspector </strong>: Es muy bueno , Autoridades y docentes cumplimos nuestro rol" <p>
+                    <p><strong>según la opinion de los licenciados </strong>: Es un ambiente de trabajo formal donde predomina la diplomacia ,en la actualidad matizada por grupos <p>
+
+                    </div>
+                   
+                    
+                    <p style="font-style:italic; color:#4a5a72;">"Cada entrevista es una ventana al conocimiento."</p>
+                `
+            },
+
+            // ----- ARTÍCULOS TECNOLÓGICOS -----
+            articulos: {
+                titulo: '💻 Artículos Tecnológicos',
+                contenido: `
+                    
+
+        <!-- 🟢 INTRODUCCIÓN -->
+        <p><strong>La tecnología como aliada del aprendizaje.</strong> En DEIC, integramos herramientas digitales en todos los espacios educativos para potenciar el proceso de enseñanza-aprendizaje.</p>
+        
+        <!-- 🟢 PROYECTORES EN AULAS -->
+        <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">📽️ Proyectores Multimedia en Aulas</h3>
+        <p>Todas nuestras aulas cuentan con <strong>proyectores multimedia de última generación</strong>, lo que permite a los docentes enriquecer sus clases con:</p>
+        <ul>
+            <li><strong>Presentaciones interactivas</strong>  capturan la atención de los estudiantes.</li>
+            <li><strong>Visualización de videos educativos</strong> y material audiovisual.</li>
+            <li><strong>Clases dinámicas</strong> con acceso a recursos digitales en tiempo real.</li>
+          
+            <li><strong>Proyección de documentos y libros digitales</strong> para el trabajo colaborativo.</li>
+        </ul>
+        <p><span class="badge-color">🔹 100% de las aulas equipadas</span> con tecnología de punta.</p>
+        
+        <!-- 🟢 LABORATORIO DE INFORMÁTICA -->
+        <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">🖥️ Laboratorio de Informática</h3>
+        <p>Nuestro <strong>laboratorio de informática</strong> está diseñado para ofrecer un espacio de aprendizaje práctico y tecnológico:</p>
+        <ul>
+            <li><strong> estaciones de trabajo</strong> con computadoras de alto rendimiento.</li>
+            <li><strong>Acceso a internet </strong> para investigación y proyectos.</li>
+            <li><strong>Software educativo especializado</strong> en programación, diseño y ofimática.</li>
+            <li><strong>Impresoras </strong> disponibles para los estudiantes.</li>
+            <li><strong>Plataformas virtuales</strong> de aprendizaje como Google Classroom , Tinkercad y Runachay.</li>
+            <li><strong>Herramientas de diseño gráfico</strong> como Canva y Adobe Suite.</li>
+        </ul>
+        <p><span class="badge-color">🔹  computadoras disponibles</span> para uso académico.</p>
+        
+        <!-- 🟢 HERRAMIENTAS DIGITALES -->
+        <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;"> Herramientas Digitales que Usamos</h3>
+        <ul>
+            <li><strong>Google Classroom:</strong> Plataforma de gestión de aprendizaje.</li>
+            <li><strong>Canva:</strong> Diseño gráfico y presentaciones creativas.</li>
+            <li><strong>Tinkercard :</strong>  Para estudiantes principiantes en creacion de circuitos electricos .</li>
+            <li><strong>Microsoft Office 365:</strong> Documentos, hojas de cálculo y presentaciones.</li>
+            <li><strong>Zoom y Google Meet:</strong> Videoconferencias y clases virtuales.</li>
+           
+        </ul>
+                    
+                     <div style="margin:1.5rem 0; text-align:center;">
+            <img src="Imagenes/WhatsApp%20Image%202026-07-24%20at%207.49.15%20AM.jpeg" alt="Tecnología en el aula" style="max-width:100%; border-radius:20px; box-shadow:0 6px 24px rgba(26,35,53,0.08);" loading="lazy">
+        </div>
+                    <p style="font-style:italic; color:#4a5a72;">"La tecnología educativa transforma el futuro de nuestros estudiantes."</p>
+                `
+            },
+
+            // ----- PROYECTOS DESTACADOS -----
+            proyectos: {
+                titulo: '🚀 Proyectos Destacados',
+                contenido: `
+                    <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">🏗️ Proyectos de Infraestructura</h3>
+        <ul>
+            <li><strong>Techado del Bloque "Santo Domingo de Guzmán":</strong> En el año 2025 se logró cubrir y techar las canchas deportivas, mejorando significativamente las condiciones para la práctica deportiva y actividades recreativas.</li>
+            <li><strong>Renovación de Canchas Deportivas:</strong> Se remodelaron las canchas existentes y se crearon dos nuevas secciones: una para indor-vóley y otra para baloncesto.</li>
+            <li><strong>Techado del Bloque "Juan Manuel Ojeda Luna":</strong> Se concretó en el mismo año, brindando protección y mejorando los espacios para los estudiantes más pequeños.</li>
+        </ul>
+                         <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">🌱 Proyectos Ambientales</h3>
+        <ul>
+            <li><strong>Huella Verde:</strong> Programa de sostenibilidad y cuidado ambiental. Anualmente celebramos el "Recreo Ecológico", una jornada de concienciación y actividades ambientales.</li>
+        </ul>
+                    <div class="grid-imagenes">
+                        <img src="Imagenes/WhatsApp%20Image%202026-07-24%20at%205.40.57%20AM.jpeg" alt="WhatsApp Image 3" loading="lazy">
+                        <img src="Imagenes/WhatsApp%20Image%202026-07-21%20at%209.04.07%20AM.jpeg" alt="WhatsApp Image 2" loading="lazy">
+                        <img src= https://scontent.fgye10-2.fna.fbcdn.net/v/t39.30808-6/725560370_1698635868368573_5758476814159553860_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x1536&ctp=p526x296&_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UUL59kvU3kYQ7kNvwHvdxtR&_nc_oc=Adr6VERa3htBYJhWFxBNvnkt8VGFLs3CAegrChD1e_qTkB_en9pRxYX1mq-6JDdSQNc&_nc_zt=23&_nc_ht=scontent.fgye10-2.fna&_nc_gid=32sE52Gm_MtdSj0q5OchWw&_nc_ss=7b289&oh=00_AQBJnjoNtpQaoVL5ApUZyzyMa2yvxcljMUk9fxadiPeLRg&oe=6A6962E3>
+                    <img src= https://scontent.fgye10-2.fna.fbcdn.net/v/t39.30808-6/494684751_1239720078156998_4978744387961312388_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1535&ctp=s2048x1535&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=7MvAlS0pdDQQ7kNvwEXZGU3&_nc_oc=AdoIgM_fCorJUZkyazhSIxZptRYteqeS7OKomVQxAB62ux7vbqt2YoPxgogPEP19IaY&_nc_zt=23&_nc_ht=scontent.fgye10-2.fna&_nc_gid=8OsgPtmwUnoxgd7TXT7zUA&_nc_ss=7b289&oh=00_AQCXarnjg_8zbJ86uk-Z05sMhHutGFRK1GKCbijD-JHefQ&oe=6A695F7F>
+                    </div>
+                    <p><strong>Próxima presentación:</strong> 27 de JULIO - Feria de Proyectos 2026.</p>
+                    <p style="font-style:italic; margin-top:1rem; color:#4a5a72;">"Cada proyecto es un paso hacia un futuro mejor para nuestra comunidad."</p>
+                    
+                `
+            },
+
+            // ----- ACTIVIDADES CULTURALES Y DEPORTIVAS -----
+            culturales: {
+                titulo: '🎭 Actividades Culturales y Deportivas',
+                contenido: `
+                 <!-- 🟢 INTRODUCCIÓN -->
+        <p><strong>Arte, cultura y deporte</strong> son pilares fundamentales en la formación integral de nuestros estudiantes. En DEIC, promovemos un ambiente donde el desarrollo físico, artístico y académico van de la mano.</p>
+                      <!-- 🏅 OLIMPIADAS INTERNAS -->
+        <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">🏅 Olimpiadas Internas · DEIC</h3>
+        <p>Las <strong>Olimpiadas Internas</strong> son uno de los eventos más esperados del año escolar, donde los estudiantes demuestran su espíritu deportivo y competitivo:</p>
+        <ul>
+            <li><strong>Participación:</strong> Todos los estudiantes desde 1° hasta 6° de secundaria.</li>
+            <li><strong>Disciplinas deportivas:</strong> Fútbol, baloncesto y voleibol .</li>
+            <li><strong>Categorías:</strong> Por niveles y por equipos representativos de cada aula.</li>
+            <li><strong>Premiación:</strong> Trofeos, medallas y reconocimientos para los ganadores.</li>
+            <li><strong>Fecha:</strong> Se realizan cada año en el mes de octubre.</li>
+            <li><strong>Actividades adicionales:</strong> Juegos tradicionales, competencias de relevos y actividades recreativas.</li>
+        </ul>
+        <p><span class="badge-color">🔹 +300 estudiantes participan cada año</span> en las olimpiadas internas.</p>
+                         <!-- 🏀 BALONCESTO INTERCOLEGIAL -->
+        <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">🏀 Baloncesto Intercolegial</h3>
+        <p>Nuestro equipo de baloncesto representa a DEIC en torneos intercolegiales, donde hemos logrado destacados reconocimientos.</p>
+                 <!-- 🚀 FERIAS DE PROYECTOS -->
+        <h3 style="color:#1a2335; margin-top:1.8rem; font-size:1.3rem;">🚀 Ferias de Proyectos</h3>
+        <p>Las <strong>Ferias de Proyectos</strong> son el espacio donde nuestros estudiantes demuestran su creatividad, innovación y conocimientos adquiridos:</p>
+        <ul>
+                   
+            <li><strong>Proyectos Técnicos:</strong>  Tecnología, Ingeniería y Arte .</li>
+            <li><strong>Proyectos sociales:</strong> Iniciativas de impacto comunitario y emprendimiento.</li>
+                    `
+            },
+
+            // ----- CIUDADANÍA DIGITAL -----
+            ciudadania: {
+                titulo: '🛡️ Ciudadanía Digital',
+                contenido: `
+                    <p><strong>Recomendaciones para una ciudadanía digital responsable y segura.</strong></p>
+                    <ul>
+                        <li><strong>Protege tus datos:</strong> Utiliza contraseñas seguras y activa la autenticación de dos factores.</li>
+                        <li><strong>Piensa antes de compartir:</strong> Verifica la información antes de difundirla en redes sociales.</li>
+                        <li><strong>Respeto en línea:</strong> Trata a los demás con la misma cortesía que en el mundo físico.</li>
+                        <li><strong>Gestión del tiempo:</strong> Establece límites saludables para el uso de dispositivos.</li>
+                        <li><strong>Verificación de fuentes:</strong> Contrasta la información en medios confiables.</li>
+                        <li><strong>Huella digital:</strong> Recuerda que todo lo que publicas queda registrado.</li>
+                    </ul>
+                    <div class="grid-imagenes">
+                        <img src= "https://i.pinimg.com/1200x/0c/1d/9e/0c1d9ee8c64bf9e61ccacbd52d329d3c.jpg">
+                    
+                    </div>
+                   
+                    <p style="font-style:italic; color:#4a5a72;">"La ciudadanía digital comienza con la responsabilidad personal."</p>
+                `
+            },
+
+            // ----- CRÉDITOS -----
+            creditos: {
+                titulo: '👥 Créditos · DEIC',
+                contenido: `
+                    <p><strong>Conoce a las personas que hacen posible nuestra institución.</strong></p>
+                    <div class="grid-imagenes">
+                        <img src="https://scontent.floh3-1.fna.fbcdn.net/v/t39.30808-6/741510115_2010217889863618_5023901360589854630_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=6qZNjE5Qz-0Q7kNvwHSimox&_nc_oc=AdrDOF7S3Ty377k_5QKH6eZdYhdB3KDz_jJkifufP84-Otqvih0TpDHr5m9IUKrlf1U&_nc_zt=23&_nc_ht=scontent.floh3-1.fna&_nc_gid=auQN5NXL8Du2RTzrNwuNjg&_nc_ss=7b289&oh=00_AQDT1BMfNWr52Z2a_JSNWXiYI0ZvBSC4yMr02wIE7ea_RQ&oe=6A6C4E26">
+                       
+                    </div>
+                    <p><strong>Directivos:</strong></p>
+                    <ul>
+                        <li><strong>Hna. Yanina Castillo</strong> – Rectora</li>
+                        <li><strong>Mgtr. Jaime Oswaldo Ludeña </strong> – Vicerrector </li>
+                        <li><strong>Lic. Alfonso León </strong> – Inspector general</li>
+                        
+                    </ul>
+                    <p><strong>Equipo editorial:</strong></p>
+                    <ul>
+                        <li><strong> Leandro Rojas </strong> Estudiantes de la especialidad Técnico Informatica </li>
+                        <li><strong> Andea Samaniego </strong> Estudiantes de la especialidad Técnico Informatica -Lider.</li>
+                        <li><strong> Abigail Calva  </strong> Estudiantes de la especialidad Técnico Informatica </li>
+
+                    </ul>
+                    <p><strong>Desarrollo web:</strong> Equipo de Innovación DEIC</p>
+                    
+                    <p style="font-style:italic; color:#4a5a72;">"Cada gran institución es el reflejo de su equipo humano."</p>
+                `
+            }
+        };
+
+        // ============================================================
+        // 3. RENDERIZADO DE SECCIONES
+        // ============================================================
+        const contenedor = document.getElementById('contenidoRender');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        function renderSeccion(seccionKey) {
+            const data = secciones[seccionKey];
+            if (!data) {
+                console.warn('⚠️ Sección no encontrada:', seccionKey);
+                return;
+            }
+
+            let html = `<h2>${data.titulo}</h2>`;
+            html += data.contenido;
+            contenedor.innerHTML = html;
+
+            menuItems.forEach(item => {
+                item.classList.remove('activo');
+                if (item.dataset.seccion === seccionKey) {
+                    item.classList.add('activo');
+                }
+            });
+        }
+
+        // ============================================================
+        // 4. EVENTOS CLICK
+        // ============================================================
+        menuItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                const seccion = this.dataset.seccion;
+                if (seccion && secciones[seccion]) {
+                    renderSeccion(seccion);
+                } else {
+                    console.warn('⚠️ No hay datos para:', seccion);
+                }
+            });
+        });
+
+        // ============================================================
+        // 5. CARGA INICIAL
+        // ============================================================
+        renderSeccion('historia');
+
+        console.log('✅ DEIC · Saveilustre cargado (menú actualizado)');
+    })();
+</script>
+
+</body>
+</html>
